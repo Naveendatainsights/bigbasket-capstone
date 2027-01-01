@@ -6,7 +6,7 @@ I Imported copy of orders_raw.csv as UTF-8 text in Excel without editing the ori
 
 Metric	           Before (Raw)	After (Clean)
 Total raw rows	         1621   1587
-Non-empty order_value	 1621	1587
+Non-empty order_value	 1615	1587
 Blank order_value	  6	0
 Plain numeric order_value 1187	1587
 Negative order_value	  5	0
