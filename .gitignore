@@ -1,0 +1,14 @@
+
+# Generated data files (do not commit)
+ops.db
+orders_raw.csv
+test_questions.csv
+transcript_v0.md
+
+# Local spreadsheets and OS/Python artifacts
+*.xlsx
+*.xls
+*.ods
+__pycache__/
+*.pyc
+.DS_Store
