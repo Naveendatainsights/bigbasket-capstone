@@ -1,6 +1,6 @@
-# Assumptions and Design Decisions
+ Assumptions and Design Decisions
 
-## Assumptions and Decisions
+* Assumptions and Decisions
 
 1. Duplicate removal rule (orders_raw.csv): When an order_id appears more than once, we keep the first row and remove the duplicate. All 21 duplicate rows in orders_raw.csv are exact copies of existing clean orders, so keeping the first row matches ops.db with 0 mismatches.
 
@@ -14,9 +14,9 @@
 
 6. Offline MANUAL testing path: All 17 test prompts (Q1 to Q12, P1 to P3, and custom probes Q13 and Q14) were tested under the offline MANUAL path in assistant/transcripts_v1.md and assistant/transcripts_v2.md, paired with a full sentence-by-sentence audit of R1 to R8 from transcript_v0.md in TESTING.md.
 
-## Two Personal Design Choices
+* Two Personal Design Choices
 
-### Choice 1: Exact Wording of Each Refusal
+ Choice 1: Exact Wording of Each Refusal
 
 Choice made: Short, fixed, neutral refusal sentences (one exact sentence per guardrail trigger in README.md and instructions_v2.md) that name the exact data boundary (such as "1 August to 30 November 2026", "fewer than 20 orders in the period", or "no manager performance or dispatch data") without using causal words, followed by verified nearby facts where helpful.
 
@@ -24,7 +24,7 @@ Option turned down: Letting the assistant write free-form conversational refusal
 
 Why: Free-form wording drifts when users push back (as in P1 to P3) and can slip in causal words or guesses, while bare refusals frustrate operations staff without showing what data is missing. Fixed boundary-naming sentences are easy to check at Gate 3 and tell the team clearly what extra data is needed.
 
-### Choice 2: When a Reply Needs Human Review
+ Choice 2: When a Reply Needs Human Review
 
 Choice made: Require Operations Analyst sign-off ("Human review: Required (Operations Analyst)") on four specific triggers: questions about blaming or evaluating a person (Q8, P2), questions about below-threshold stores (Q11, Q12, P3), store-level performance comparisons (Q3), and any follow-up push-back pressuring a guardrail (P1 to P3). Routine descriptive lookups (Q1, Q2, Q4) and clean out-of-scope refusals (Q5, Q6, Q7, Q9, Q10, Q13, Q14) are marked Not required.
 
